@@ -180,8 +180,8 @@ img { max-width: 100%; display: block; }
 .filters button { font: inherit; font-size: 0.85rem; padding: 8px 18px; border-radius: 99px; cursor: pointer; border: 1px solid var(--border); background: var(--card); color: var(--muted); transition: 0.2s; }
 .filters button:hover { color: var(--text); }
 .filters button.active { background: linear-gradient(135deg, #8b5cf6, #6366f1); border-color: transparent; color: #fff; }
-.projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-.project { padding: 0; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.3s, border-color 0.3s; }
+.projects { display: grid; grid-template-columns: repeat(6, 1fr); gap: 22px; }
+.project { grid-column: span 2; padding: 0; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.3s, border-color 0.3s; }
 .project:hover { transform: translateY(-6px); border-color: rgba(139, 92, 246, 0.5); }
 .project.hide { display: none; }
 .thumb { position: relative; aspect-ratio: 1 / 1; overflow: hidden; }
@@ -196,6 +196,8 @@ img { max-width: 100%; display: block; }
 .t5 { background: linear-gradient(135deg, #f59e0b, #db2777); }
 .t6 { background: linear-gradient(135deg, #6366f1, #a855f7); }
 .t7 { background: linear-gradient(135deg, #0f2a2b, #2c5f58); }
+.t8 { background: linear-gradient(135deg, #1f7a94, #0f4657); }
+.t9 { background: linear-gradient(135deg, #4472ff, #1a36a8); }
 
 /* wide project card (fills a whole row) */
 .project.wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
@@ -210,6 +212,11 @@ img { max-width: 100%; display: block; }
 .points { list-style: none; display: grid; gap: 6px; margin-top: 14px; padding: 0; }
 .points li { position: relative; padding-left: 20px; color: var(--muted); font-size: 0.88rem; }
 .points li::before { content: "▹"; position: absolute; left: 0; color: var(--violet-2); }
+/* half-width project card (two per row) */
+.project.half { grid-column: span 3; }
+.half .thumb { aspect-ratio: 8 / 5; }
+.half .thumb img { object-position: center; }
+.half .thumb::after { display: none; }
 .video-btn .go { font-size: 0.8rem; padding-left: 0; }
 .p-body { padding: 22px; display: flex; flex-direction: column; flex: 1; }
 .p-body h3 { font-size: 1.1rem; }
@@ -276,6 +283,7 @@ img { max-width: 100%; display: block; }
   .photo-card { width: min(240px, 70%); }
   .about-grid, .skills, .contact-links { grid-template-columns: 1fr; }
   .projects { grid-template-columns: repeat(2, 1fr); }
+  .project, .project.half { grid-column: span 1; }
   .project.wide { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 720px) {
