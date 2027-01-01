@@ -1,20 +1,22 @@
 ---
 name: portfolio-prizhaltj
-description: Update, fix, or set up Prizhal Tri Juliantyo's personal portfolio website (https://prizhaltj.github.io, GitHub repo prizhaltj/prizhaltj.github.io) and publish the change online. Use this whenever the user (Julian / Prizhal) asks to change anything on "web portofolio", "porto", "website aku", "prizhaltj.github.io": adding or editing a project, views/GMV numbers, video links ("click here to view"), photos or project images, work experience, skills/tools, CV PDF / Download CV, contact, text, colors, layout. Also use it when they are on a new laptop/device and want to continue working on the portfolio, need Git/GitHub set up again, or want to download the portfolio project again. Use it even if they only send a screenshot of the site plus a short instruction like "ganti ini jadi ...".
+description: Update, fix, or set up Prizhal Tri Juliantyo's personal portfolio website (https://julian-id.github.io/portofolio/, GitHub repo julian-id/portofolio) and publish the change online. Use this whenever the user (Julian / Prizhal) asks to change anything on "web portofolio", "porto", "website aku", "prizhaltj.github.io": adding or editing a project, views/GMV numbers, video links ("click here to view"), photos or project images, work experience, skills/tools, CV PDF / Download CV, contact, text, colors, layout. Also use it when they are on a new laptop/device and want to continue working on the portfolio, need Git/GitHub set up again, or want to download the portfolio project again. Use it even if they only send a screenshot of the site plus a short instruction like "ganti ini jadi ...".
 ---
 
-# Portofolio Prizhal Tri Juliantyo (prizhaltj.github.io)
+# Portofolio Prizhal Tri Juliantyo (julian-id.github.io/portofolio)
 
 The user is **Prizhal Tri Juliantyo (Julian)**, a content creator, graphic designer, video editor and AI content creator from Majalengka. They are not a programmer. They talk in casual Indonesian, often send a screenshot of the live site and a one-line instruction ("ganti ini jadi 450K+", "tambahkan di bawah ini"). Reply in casual, friendly Indonesian, explain results in plain words (no git jargon), and do the technical work yourself.
 
-The site is live at **https://prizhaltj.github.io** and is served by GitHub Pages from the `main` branch, root folder, of **https://github.com/prizhaltj/prizhaltj.github.io** (public). Every push to `main` redeploys the same URL in about a minute. The site text itself is in **English**.
+The site is live at **https://julian-id.github.io/portofolio/** and is served by GitHub Pages from the `main` branch, root folder, of **https://github.com/julian-id/portofolio** (public). Every push to `main` redeploys the same URL in about a minute. The site text itself is in **English**.
+
+Alamat lama prizhaltj.github.io sekarang cuma pengarah ke alamat baru (organisasi GitHub `prizhaltj`, milik akun yang sama). Jangan dihapus.
 
 ## 1. Find (or set up) the project on this device
 
 First check whether this device already has the project:
 
 - If the current folder contains `index.html`, `style.css`, `script.js` and `assets/` with this portfolio, use it.
-- Otherwise search likely places (Downloads, Documents, Desktop) for a folder whose git remote is `prizhaltj/prizhaltj.github.io`. On the original laptop it was `C:\Users\User\Downloads\staterkit video\portfolio-julian`.
+- Otherwise search likely places (Downloads, Documents, Desktop) for a folder whose git remote is `julian-id/portofolio`. On the original laptop it was `C:\Users\User\Downloads\staterkit video\portfolio-julian`.
 
 If it is not on this device, set it up (Windows, PowerShell 5.1; adapt for macOS with `brew`):
 
@@ -27,8 +29,8 @@ If it is not on this device, set it up (Windows, PowerShell 5.1; adapt for macOS
 2. Login: check `gh auth status`. If not logged in, start `gh auth login --hostname github.com --git-protocol https --web` in a terminal the user can see and type into (it is interactive). Walk the user through it step by step: answer `Y`, copy the 8-character one-time code shown in the terminal (read the terminal and tell them the code), open github.com/login/device, sign in as **prizhaltj**, paste the code, click Authorize. The user signs in themselves; never type their password.
 3. Git identity (keeps their personal email out of public commits):
    `git config --global user.name "Prizhal Tri Juliantyo"`
-   `git config --global user.email "360511729+prizhaltj@users.noreply.github.com"`
-4. Clone into a sensible folder, e.g. `gh repo clone prizhaltj/prizhaltj.github.io "$HOME\Documents\portfolio-prizhaltj"`.
+   `git config --global user.email "360511729+julian-id@users.noreply.github.com"`
+4. Clone into a sensible folder, e.g. `gh repo clone julian-id/portofolio "$HOME\Documents\portfolio-prizhaltj"`.
 
 If the user already has the folder, run `git pull` before editing so you start from what is live.
 
@@ -75,11 +77,11 @@ Patterns to follow when editing:
    git push
    ```
    In Windows PowerShell 5.1, do not put double quotes inside the commit message (it breaks argument passing); use a single-quoted here-string for multi-line messages.
-5. Verify it is live: poll `gh api repos/prizhaltj/prizhaltj.github.io/pages/builds/latest --jq .status` until `built`, then fetch `https://prizhaltj.github.io/?v=<random>` and confirm the new text/file is there (or open it in the browser).
+5. Verify it is live: poll `gh api repos/julian-id/portofolio/pages/builds/latest --jq .status` until `built`, then fetch `https://julian-id.github.io/portofolio/?v=<random>` and confirm the new text/file is there (or open it in the browser).
 6. Tell the user it is online, list exactly what changed, and remind them to refresh (browser cache) if they still see the old version on their phone.
 
 ## 5. Bigger changes
 
-- **New domain or name**: the URL comes from the GitHub username. A custom name without buying a domain means renaming the GitHub username (user does it in GitHub Settings, then rename the repo to `<newname>.github.io` with `gh repo rename '<newname>.github.io' -R 'prizhaltj/prizhaltj.github.io' --yes` and update `git remote set-url`), or deploying the same repo on Vercel/Netlify (user creates the account). The old link stops working after a username change; warn them.
+- **New domain or name**: the URL comes from the GitHub username. A custom name without buying a domain means renaming the GitHub username (user does it in GitHub Settings, then rename the repo to `<newname>.github.io` with `gh repo rename '<newname>.github.io' -R 'julian-id/portofolio' --yes` and update `git remote set-url`), or deploying the same repo on Vercel/Netlify (user creates the account). The old link stops working after a username change; warn them.
 - **Redesign**: keep content and assets, change `style.css` variables first (colors live in `:root`). Show a local preview before pushing.
 - Never delete the repository or force-push without the user explicitly asking.
