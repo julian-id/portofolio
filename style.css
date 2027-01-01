@@ -195,6 +195,22 @@ img { max-width: 100%; display: block; }
 .t4 { background: linear-gradient(135deg, #8b5cf6, #22d3ee); }
 .t5 { background: linear-gradient(135deg, #f59e0b, #db2777); }
 .t6 { background: linear-gradient(135deg, #6366f1, #a855f7); }
+.t7 { background: linear-gradient(135deg, #0f2a2b, #2c5f58); }
+
+/* wide project card (fills a whole row) */
+.project.wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+.project.wide.hide { display: none; }
+.w-media { background: #0f2a2b; display: flex; flex-direction: column; justify-content: center; }
+.wide .thumb { aspect-ratio: 8 / 5; }
+.wide .thumb::after { display: none; }
+.shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 0 20px 20px; }
+.shots figure { margin: 0; }
+.shots img { display: block; width: 100%; aspect-ratio: 8 / 5; object-fit: cover; border-radius: 10px; }
+.shots figcaption { margin-top: 6px; font-size: 0.74rem; text-align: center; color: #c9dcd6; }
+.points { list-style: none; display: grid; gap: 6px; margin-top: 14px; padding: 0; }
+.points li { position: relative; padding-left: 20px; color: var(--muted); font-size: 0.88rem; }
+.points li::before { content: "▹"; position: absolute; left: 0; color: var(--violet-2); }
+.video-btn .go { font-size: 0.8rem; padding-left: 0; }
 .p-body { padding: 22px; display: flex; flex-direction: column; flex: 1; }
 .p-body h3 { font-size: 1.1rem; }
 .sub { font-size: 0.82rem; color: var(--violet-2); margin-bottom: 10px; }
@@ -260,6 +276,7 @@ img { max-width: 100%; display: block; }
   .photo-card { width: min(240px, 70%); }
   .about-grid, .skills, .contact-links { grid-template-columns: 1fr; }
   .projects { grid-template-columns: repeat(2, 1fr); }
+  .project.wide { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 720px) {
   .burger { display: block; }
@@ -272,6 +289,7 @@ img { max-width: 100%; display: block; }
   .nav-links a { padding: 12px 14px; }
   .nav-links a::after { display: none; }
   .projects { grid-template-columns: 1fr; }
+  .shots { gap: 8px; padding: 0 12px 14px; }
   .section { padding: 80px 0; }
   .scroll-hint { display: none; }
 }
