@@ -158,6 +158,7 @@ img { max-width: 100%; display: block; }
 .stat { display: flex; flex-direction: column; justify-content: center; padding: 22px; }
 .stat b { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .stat span { font-size: 0.85rem; color: var(--muted); }
+.stat.full { grid-column: 1 / -1; }
 
 /* marquee */
 .marquee { overflow: hidden; padding: 6px 0; -webkit-mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
